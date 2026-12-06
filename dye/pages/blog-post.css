@@ -142,9 +142,7 @@
 
 .post-nav-dir {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-size: var(--fs-xs);
     color: var(--text-faint);
 }
 

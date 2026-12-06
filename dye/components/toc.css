@@ -45,9 +45,7 @@
 
 .toc-label {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: var(--fs-xs);
     color: var(--text-faint);
     margin-bottom: 0.75rem;
 }
@@ -183,7 +181,7 @@
 
 .toc-bar-count {
     color: var(--text-faint);
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
 }
 
 .toc-bar-chev {

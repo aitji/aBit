@@ -17,9 +17,7 @@
 .nf-kicker {
     color: var(--accent-hi);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: var(--fs-xs);
 }
 
 .nf-number {
@@ -36,6 +34,13 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+}
+
+@media (forced-colors: active) {
+    .nf-number {
+        background: none;
+        color: CanvasText;
+    }
 }
 
 .nf-zero {
@@ -70,7 +75,7 @@
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    background: rgba(20, 17, 19, 0.9);
+    background: var(--surface-glass-solid);
     box-shadow: var(--shadow-lg);
 }
 
@@ -103,7 +108,7 @@
     margin-left: 0.35rem;
     color: var(--text-faint);
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: var(--fs-xs);
     font-weight: 400;
 }
 
@@ -236,7 +241,7 @@
     }
 
     .nf-header-home {
-        font-size: 0.7rem;
+        font-size: var(--fs-xs);
     }
 }
 

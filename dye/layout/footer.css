@@ -18,7 +18,7 @@
 .site-footer-copy {
     color: var(--text-faint);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
 }
 
 .site-footer-links {
@@ -32,7 +32,7 @@
 .site-footer-links a {
     color: var(--text-muted);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
 }
 
 .site-footer-links a:hover {

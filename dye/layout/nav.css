@@ -2,7 +2,7 @@
     position: sticky;
     top: 0;
     z-index: var(--z-nav);
-    background: rgba(12, 10, 11, 0.72);
+    background: var(--bg-glass);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
     border-bottom: 1px solid var(--border-soft);
@@ -67,6 +67,7 @@
     font-size: 0.82rem;
     color: var(--text-muted);
     white-space: nowrap;
+    cursor: pointer;
     transition: color var(--transition);
 }
 
@@ -118,7 +119,7 @@
 
 .footer-status .clock {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: var(--fs-xs);
 }
 
 .discord-pill {
@@ -127,9 +128,9 @@
     gap: 0.35rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     padding: 0.15rem 0.65rem;
-    font-size: 0.76rem;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
     font-family: var(--font-mono);
 }
@@ -146,19 +147,19 @@
     width: 64px;
     height: 20px;
     background: var(--surface);
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     opacity: 0.4;
 }
 
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .site-header {
-        background: rgba(12, 10, 11, 0.96);
+        background: var(--bg-glass-solid);
     }
 }
 
 @media (max-width: 580px) {
     .site-header {
-        background: rgba(12, 10, 11, 0.96);
+        background: var(--bg-glass-solid);
         -webkit-backdrop-filter: blur(0px) saturate(140%);
         backdrop-filter: blur(0px) saturate(140%);
     }

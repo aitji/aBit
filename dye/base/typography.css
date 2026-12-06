@@ -4,6 +4,7 @@ h3,
 h4 {
     font-family: var(--font-head);
     line-height: 1.2;
+    text-wrap: balance;
 }
 
 a {
@@ -14,6 +15,19 @@ a {
 
 a:hover {
     color: var(--text);
+}
+
+p a,
+li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--accent-line);
+}
+
+p a:hover,
+li a:hover {
+    text-decoration-color: currentColor;
 }
 
 p {

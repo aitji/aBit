@@ -9,11 +9,11 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(20, 17, 19, 0.72);
+    background: var(--surface-glass);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
     border: 1px solid var(--border);
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     padding: 0.5rem 1.1rem;
     font-size: 0.78rem;
     color: var(--text-muted);
@@ -25,7 +25,7 @@
 
 .status-pill .clock {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: var(--fs-xs);
 }
 
 .status-pill .meta-sep {
@@ -51,8 +51,6 @@ body[data-route="home"] .status-pill.pill-hidden {
     pointer-events: auto;
 }
 
-/* body[data-route="home"] .status-pill { display: none; } */
-
 @supports (bottom: env(safe-area-inset-bottom)) {
 
     /* iOS safe */
@@ -63,7 +61,7 @@ body[data-route="home"] .status-pill.pill-hidden {
 
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .status-pill {
-        background: rgba(20, 17, 19, 0.97);
+        background: var(--surface-glass-solid);
     }
 }
 
@@ -71,16 +69,16 @@ body[data-route="home"] .status-pill.pill-hidden {
     .status-pill {
         padding-left: 8px;
         border-radius: 3px;
-        font-size: 0.74rem;
+        font-size: var(--fs-xs);
 
         -webkit-backdrop-filter: blur(0px) saturate(140%);
         backdrop-filter: blur(0px) saturate(140%);
-        background: rgba(20, 17, 19, 0.97);
+        background: var(--surface-glass-solid);
     }
 
     .status-pill .discord-pill {
         border-radius: 3px;
         border: none;
-        background-color: none;
+        background-color: transparent;
     }
 }

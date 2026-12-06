@@ -69,6 +69,10 @@
     transition: transform var(--transition);
 }
 
+.section-more:hover::after {
+    transform: translateX(3px);
+}
+
 .blog-preview-list {
     display: flex;
     flex-direction: column;
@@ -100,7 +104,7 @@
 
 .blog-preview-date {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     color: var(--text-faint);
     flex-shrink: 0;
 }
@@ -146,6 +150,13 @@ a.friend-card:hover {
     top: 0.85rem;
     right: 0.9rem;
     font-size: 0.75rem;
+}
+
+@media (forced-colors: active) {
+    .hero-name {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+    }
 }
 
 @media (max-width: 580px) {
