@@ -20,7 +20,7 @@ concurrency:
 
 env:
     TARGET_BRANCH: bundle
-    CLEAN_CSS_OPTS: "-O2"
+    ESBUILD_VERSION: "0.27.7"
     TERSER_OPTS: "--compress --mangle"
     MANIFEST: .minify-manifest.json
 
@@ -40,7 +40,7 @@ jobs:
                   node-version: 20
 
             - name: install minifiers
-              run: npm install -g clean-css-cli terser
+              run: npm install -g "esbuild@$ESBUILD_VERSION" terser
 
             - name: minify and publish
               env:
@@ -50,7 +50,7 @@ jobs:
 
                   SRC="$GITHUB_WORKSPACE/source"
                   OUT="$GITHUB_WORKSPACE/out"
-                  TOOLCHAIN="clean-css $(cleancss --version) $CLEAN_CSS_OPTS | terser $(terser --version) $TERSER_OPTS"
+                  TOOLCHAIN="esbuild $(esbuild --version) with relative assets | terser $(terser --version) $TERSER_OPTS"
 
                   cd "$SRC"
                   git config user.name "github-actions[bot]"
@@ -113,7 +113,11 @@ jobs:
 
                     ok=true
                     case "$rel" in
-                      *.css) cleancss $CLEAN_CSS_OPTS "$f" -o "$OUT/$rel" || ok=false ;;
+                      *.css)
+                        esbuild "$f" --bundle --minify --log-level=warning \
+                          --outbase=. --outdir="$OUT" --asset-names='[dir]/[name]' \
+                          --loader:.woff2=file --loader:.svg=file
+                        ;;
                       *.js)  terser "$f" $TERSER_OPTS --output "$OUT/$rel" || ok=false ;;
                     esac
 
@@ -147,6 +151,13 @@ jobs:
                     > "$OUT/$MANIFEST"
 
                   cd "$OUT"
+                  for asset in fonts/*.woff2 img/icons/email.svg; do
+                    test -s "$asset"
+                    grep -Fq "url(\"../$asset\")" dye/aitji.css || {
+                      echo "::error::dye/aitji.css must reference ../$asset"
+                      exit 1
+                    }
+                  done
                   git add -A
 
                   if git diff --cached --quiet; then

@@ -56,8 +56,7 @@ body::before {
 }
 
 .handle {
-    /* The second mask opens from the center, leaving the @ in place. */
-    --mask: url(/img/icons/email.svg) center / 116% no-repeat,
+    --mask: url('../../img/icons/email.svg') center / 116% no-repeat,
         radial-gradient(closest-side, black 98%, transparent) center / var(--reveal, 0%) var(--reveal, 0%) no-repeat;
     display: block;
     position: relative;
