@@ -98,3 +98,40 @@
         border-radius: 0;
     }
 }
+
+.section-menu {
+    display: none
+}
+
+.legal-page .toc-inner {
+    margin-top: 1rem
+}
+
+@media (max-width: 979px) {
+    .legal-page {
+        max-width: var(--content-w)
+    }
+
+    .section-menu {
+        display: block;
+        margin: -1rem 0 1.5rem;
+        border-block: 1px solid var(--border);
+    }
+
+    .section-menu summary {
+        cursor: pointer;
+        padding: 1rem 0;
+        color: var(--accent-hi);
+        font: .9rem var(--font-mono);
+    }
+
+    .section-menu .toc-list {
+        gap: 0;
+        padding-bottom: .75rem
+    }
+
+    .section-menu .toc-item a {
+        padding-block: .65rem;
+        font-size: 1rem
+    }
+}
