@@ -249,3 +249,10 @@ body::before {
     gap: .6rem;
     margin-top: 1rem
 }
+
+@media (max-width: 580px) {
+    :root {
+        --radius: 0;
+        --radius-sm: 0;
+    }
+}

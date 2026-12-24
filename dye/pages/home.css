@@ -263,7 +263,6 @@ dialog img {
 }
 
 .pick:hover {
-    transform: translateY(-4px);
     border-color: var(--accent-line)
 }
 
