@@ -258,7 +258,7 @@ dialog img {
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 0 0 var(--radius) var(--radius);
     transition: transform var(--transition-slow), border-color var(--transition);
 }
 
