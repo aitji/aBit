@@ -183,6 +183,37 @@
     max-width: calc(50% - .25rem);
 }
 
+#file-readme img.skeleton-line {
+    color: transparent;
+    aspect-ratio: auto 16 / 9;
+}
+
+#file-readme img.skeleton-line:not([width]) {
+    width: 100%;
+}
+
+#file-readme .readme-art img.skeleton-line:first-child {
+    aspect-ratio: auto 2 / 1;
+}
+
+#file-readme img.skeleton-line.readme-badge {
+    aspect-ratio: auto 5 / 1;
+}
+
+#file-readme img.skeleton-line.readme-badge:not([width]) {
+    width: auto;
+}
+
+#file-readme img.skeleton-line.readme-badge:not([height]) {
+    height: 1.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #file-readme img.skeleton-line {
+        animation: none;
+    }
+}
+
 #file-readme .readme-alert {
     font-style: normal;
     border-color: var(--accent-line);
