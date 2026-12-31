@@ -166,6 +166,45 @@
     object-fit: contain;
 }
 
+#file-readme .readme-center {
+    text-align: center;
+}
+
+#file-readme .readme-art {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem .5rem;
+}
+
+#file-readme .readme-art img[height] {
+    height: min(7.5vw, 30px);
+    max-width: calc(50% - .25rem);
+}
+
+#file-readme .readme-alert {
+    font-style: normal;
+    border-color: var(--accent-line);
+    margin-block: 1.75rem;
+}
+
+#file-readme .readme-alert > strong {
+    color: var(--text);
+}
+
+#file-readme .readme-alert:is(.warning, .caution) > strong {
+    color: var(--accent-hi);
+}
+
+#file-readme .readme-alert > p:first-of-type {
+    margin-top: .25rem;
+}
+
+#file-readme .readme-alert > :last-child {
+    margin-bottom: 0;
+}
+
 #file-readme a + a {
     margin-left: .5em;
 }
