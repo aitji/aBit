@@ -40,6 +40,18 @@
     font-size: .9rem
 }
 
+.release-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    overflow-wrap: anywhere;
+}
+
+.release-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
 .project-detail .cover {
     grid-column: 2;
     grid-row: 1/3;
