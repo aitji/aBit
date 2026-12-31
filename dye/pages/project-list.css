@@ -28,6 +28,16 @@
     max-width: 64ch
 }
 
+.post-card:has(.archive-tag),
+.project-detail:has(.archive-tag) .post-title,
+.project-detail:has(.archive-tag) .project-body p:first-child {
+    color: var(--text-muted);
+}
+
+.post-card:has(.archive-tag) p {
+    color: var(--text-faint);
+}
+
 .post-card:is(:hover, :focus-visible) h2,
 .post-card:is(:hover, :focus-visible) h2 .icon {
     color: var(--accent-hi)
