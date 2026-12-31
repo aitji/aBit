@@ -136,7 +136,9 @@
 
 .cta-row .btn {
     min-height: 44px;
-    font-size: .9rem
+    font-size: .9rem;
+    justify-content: center;
+    padding-inline: clamp(.7rem, 4vw - .15rem, 1rem);
 }
 
 .cta-row .btn-accent {
