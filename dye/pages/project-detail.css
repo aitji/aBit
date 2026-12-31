@@ -84,6 +84,116 @@
     background: var(--text)
 }
 
+.project-files {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.project-files [role=tablist]:not([hidden]) {
+    display: flex;
+    gap: 1.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-files [role=tab] {
+    min-height: 46px;
+    font: .95rem var(--font-mono);
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.project-files [role=tab]:hover {
+    color: var(--text);
+}
+
+.project-files [aria-selected=true] {
+    color: var(--text);
+    border-color: var(--accent-hi);
+}
+
+.project-files [role=tabpanel] {
+    max-width: var(--content-w);
+    padding-top: 1.75rem;
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.project-files button:not([role]) {
+    color: var(--accent-hi);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.project-files .file-text {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    white-space: pre-wrap;
+    font-size: .95rem;
+}
+
+#file-readme :is(h2, h3, h4, h5, h6) {
+    margin-block: 1.65em .6em;
+    color: var(--text);
+    letter-spacing: -.02em;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+#file-readme :is(p, ul, ol, details, table) {
+    margin-block: 1em;
+}
+
+#file-readme :is(ul, ol) {
+    padding-left: 1.5em;
+}
+
+#file-readme li :is(ul, ol) {
+    margin-block: .25em;
+}
+
+#file-readme :is(p, ul, ol, h2, h3, h4, details):first-child {
+    margin-top: 0;
+}
+
+#file-readme img {
+    display: inline-block;
+    vertical-align: middle;
+    height: auto;
+    max-height: 32rem;
+    object-fit: contain;
+}
+
+#file-readme a + a {
+    margin-left: .5em;
+}
+
+#file-readme hr {
+    margin-block: 2rem;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+#file-readme summary {
+    cursor: pointer;
+    color: var(--text);
+}
+
+#file-readme table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+#file-readme :is(th, td) {
+    padding: .5rem .75rem;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
 .related {
     border-top: 1px solid var(--border);
     padding-top: 2.5rem;
