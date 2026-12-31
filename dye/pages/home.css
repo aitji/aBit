@@ -144,7 +144,12 @@ dialog img {
     height: auto;
     aspect-ratio: 1.06;
     object-fit: cover;
-    object-position: center bottom
+    object-position: center bottom;
+    transition: filter var(--transition);
+}
+
+.pet:is(:hover, :focus-visible) img {
+    filter: brightness(1.12);
 }
 
 .pet span {
@@ -387,41 +392,50 @@ dialog img {
 }
 
 .friend {
+    --tilt: -4deg;
+    transform: rotate(var(--tilt)) translateY(var(--offset, 0));
+}
+
+.friend:nth-child(even) {
+    --tilt: 4deg;
+    --offset: 6px;
+}
+
+.friend:nth-child(3) {
+    --tilt: -2deg;
+    --offset: -4px;
+}
+
+.friend:nth-child(5) {
+    --tilt: -6deg;
+    --offset: 4px;
+}
+
+.friend-print {
+    display: block;
+    height: 100%;
     background: var(--text);
     color: var(--bg);
     padding: 8px 8px 12px;
     border-radius: 3px;
     box-shadow: var(--shadow-sm);
-    transform: rotate(-4deg);
     font: .8rem/1.4 var(--font-mono);
 }
 
-.friend:nth-child(even) {
-    transform: rotate(4deg) translateY(6px)
+a.friend .friend-print {
+    pointer-events: none;
+    transition: transform var(--transition-slow), box-shadow var(--transition-slow);
 }
 
-.friend:nth-child(3) {
-    transform: rotate(-2deg) translateY(-4px)
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a.friend:hover .friend-print {
+        transform: rotate(calc(-1 * var(--tilt))) translateY(-.5rem);
+        box-shadow: var(--shadow-lg);
+    }
 }
 
-.friend:nth-child(5) {
-    transform: rotate(-6deg) translateY(4px)
-}
-
-.pet img,
-a.friend img {
-    transition: filter var(--transition);
-}
-
-.pet:is(:hover, :focus-visible) img,
-a.friend:is(:hover, :focus-visible) img {
-    filter: brightness(1.12);
-}
-
-a.friend:is(:hover, :focus-visible) {
-    color: var(--bg);
-    text-decoration: underline;
-    text-underline-offset: .2em;
+a.friend:is(:hover, :focus-visible, :active) .icon {
+    color: color-mix(in srgb, var(--accent) 70%, var(--bg));
 }
 
 .friend img,
@@ -540,7 +554,7 @@ a.friend:is(:hover, :focus-visible) {
         padding-block: 1.25rem
     }
 
-    .friend,
+    .friend-print,
     .photo {
         box-shadow: none
     }
