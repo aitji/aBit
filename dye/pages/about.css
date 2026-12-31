@@ -30,11 +30,13 @@
 
 .portrait .handle {
     width: clamp(128px, 14vw, 168px);
+    border-radius: 0;
+    background: none;
 }
 
 .portrait {
     flex: none;
-    --photo-opacity: .78
+    --photo-opacity: 1;
 }
 
 #questions {
