@@ -28,16 +28,15 @@
     max-width: 64ch
 }
 
-.post-card:hover h2,
-.post-card:hover h2 .icon {
+.post-card:is(:hover, :focus-visible) h2,
+.post-card:is(:hover, :focus-visible) h2 .icon {
     color: var(--accent-hi)
 }
 
 .post-card-top {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: .5rem 1.15rem;
+    gap: .4rem 1rem;
     font: .82rem/1.6 var(--font-mono);
     color: var(--text-faint);
 }
@@ -49,8 +48,20 @@
     gap: .45rem;
 }
 
+.project-copy .post-card-top {
+    margin-top: .7rem;
+}
+
+.archive-tag {
+    color: var(--text-muted);
+    padding-inline: .45rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: .78rem;
+}
+
 .post-card .cover {
-    width: 16%;
+    width: clamp(150px, 20%, 224px);
     height: auto;
     border-radius: var(--radius-sm)
 }
@@ -60,24 +71,15 @@
     min-width: 0
 }
 
-@media (min-width: 901px) {
-    .post-card .post-card-top {
-        max-width: 43%
-    }
-}
-
-@media (max-width: 900px) {
+@media (max-width: 580px) {
     .post-card {
         flex-direction: column;
         align-items: flex-start;
         gap: .75rem
     }
 
-    .post-card-top {
-        justify-content: flex-start
-    }
-
     .post-card .cover {
-        width: min(100%, 300px)
+        width: 100%;
+        margin-top: .25rem
     }
 }
