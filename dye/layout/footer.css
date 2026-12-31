@@ -40,12 +40,22 @@
 }
 
 @media (max-width: 580px) {
-    .site-footer-inner {
-        align-items: flex-start;
+    .container.site-footer-inner {
         flex-direction: column;
+        justify-content: center;
+        min-height: auto;
+        gap: .25rem;
+        padding-block: 1.25rem max(.75rem, env(safe-area-inset-bottom));
     }
 
     .site-footer-links {
-        justify-content: flex-start;
+        justify-content: center;
+        gap: 0 clamp(.75rem, 4vw, 1.5rem);
+    }
+
+    .site-footer-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
     }
 }

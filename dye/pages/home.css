@@ -131,12 +131,6 @@ dialog img {
     border-radius: 3px;
     transform: rotate(5deg);
     box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-slow);
-}
-
-.photo:hover,
-.photo:focus-within {
-    transform: rotate(2deg)
 }
 
 .pet {
@@ -406,7 +400,6 @@ dialog img {
     border-radius: 3px;
     box-shadow: var(--shadow-sm);
     transform: rotate(-4deg);
-    transition: transform var(--transition-slow);
     font: .8rem/1.4 var(--font-mono);
 }
 
@@ -422,11 +415,20 @@ dialog img {
     transform: rotate(-6deg) translateY(4px)
 }
 
+.pet img,
+a.friend img {
+    transition: filter var(--transition);
+}
+
+.pet:is(:hover, :focus-visible) img,
+a.friend:is(:hover, :focus-visible) img {
+    filter: brightness(1.12);
+}
+
 a.friend:is(:hover, :focus-visible) {
-    position: relative;
-    z-index: 1;
     color: var(--bg);
-    transform: translateY(-7px) scale(1.045);
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
 .friend img,
