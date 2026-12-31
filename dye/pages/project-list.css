@@ -71,6 +71,41 @@
     min-width: 0
 }
 
+.pending-filters {
+    height: 38px;
+    max-width: 48rem;
+    margin-bottom: 2rem;
+}
+
+.project-skeleton {
+    display: grid;
+    gap: 1rem;
+    max-width: var(--content-w);
+    padding-block: 1.4rem;
+}
+
+.project-skeleton .skeleton-line {
+    height: 1rem;
+}
+
+.project-skeleton .skeleton-line:first-child {
+    width: 42%;
+    height: 1.35rem;
+}
+
+.project-skeleton .skeleton-line:last-child {
+    width: 64%;
+}
+
+.detail-loading .skeleton-line:first-child {
+    height: 3rem;
+    width: 60%;
+}
+
+#all .project-skeleton {
+    border-bottom: 1px solid var(--border);
+}
+
 @media (max-width: 580px) {
     .post-card {
         flex-direction: column;

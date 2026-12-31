@@ -286,7 +286,7 @@
         height: 258px
     }
 
-    #all {
+    #all .project-heading {
         flex-direction: column;
         align-items: stretch;
         margin-bottom: 1.25rem
