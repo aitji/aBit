@@ -232,8 +232,35 @@
     object-fit: contain;
 }
 
+#file-readme .readme-left {
+    text-align: left;
+}
+
 #file-readme .readme-center {
     text-align: center;
+}
+
+#file-readme .readme-right {
+    text-align: right;
+}
+
+#file-readme img.readme-left {
+    float: left;
+    margin-right: 1rem;
+}
+
+#file-readme img.readme-right {
+    float: right;
+    margin-left: 1rem;
+}
+
+#file-readme img.readme-center {
+    display: block;
+    margin-inline: auto;
+}
+
+#file-readme div:has(> img:is(.readme-left, .readme-right)) {
+    display: flow-root;
 }
 
 #file-readme .readme-art {
@@ -340,8 +367,11 @@
 }
 
 #file-readme table {
-    display: block;
+    display: inline-block;
+    max-width: 100%;
     overflow-x: auto;
+    vertical-align: top;
+    text-align: inherit;
     border-collapse: collapse;
     font-size: 1rem;
 }
@@ -350,11 +380,28 @@
     min-width: 7rem;
     padding: .5rem .75rem;
     border: 1px solid var(--border);
-    text-align: left;
+    text-align: inherit;
+}
+
+#file-readme td[colspan]:only-child {
+    color: var(--text);
+    background: var(--surface);
 }
 
 #file-readme th {
     overflow-wrap: normal;
+}
+
+@media (max-width: 480px) {
+    #file-readme table {
+        font-size: .93rem;
+        line-height: 1.5;
+    }
+
+    #file-readme :is(th, td) {
+        min-width: 5.25rem;
+        padding: .55rem .4rem;
+    }
 }
 
 .related {
