@@ -278,11 +278,22 @@
 
 #file-readme img.skeleton-line {
     color: transparent;
-    aspect-ratio: auto 16 / 9;
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E");
+    aspect-ratio: var(--preview-ratio, 16 / 9);
 }
 
 #file-readme img.skeleton-line:not([width]) {
     width: 100%;
+}
+
+#file-readme img.skeleton-line.readme-counter {
+    max-width: min(100%, 31.5rem);
+    aspect-ratio: 3.15;
+}
+
+#file-readme :is(h2, h3) img.skeleton-line:not([width]) {
+    width: 2em;
+    aspect-ratio: 1;
 }
 
 #file-readme .readme-art img.skeleton-line:first-child {
@@ -329,7 +340,7 @@
     margin-bottom: 0;
 }
 
-#file-readme a + a {
+#file-readme a + a:not(:has(img)) {
     margin-left: .5em;
 }
 
@@ -374,6 +385,10 @@
     text-align: inherit;
     border-collapse: collapse;
     font-size: 1rem;
+}
+
+#file-readme :is(h2, h3, h4) + table {
+    margin-top: 0;
 }
 
 #file-readme :is(th, td) {
