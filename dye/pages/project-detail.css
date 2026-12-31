@@ -189,9 +189,14 @@
 }
 
 #file-readme :is(th, td) {
+    min-width: 7rem;
     padding: .5rem .75rem;
     border: 1px solid var(--border);
     text-align: left;
+}
+
+#file-readme th {
+    overflow-wrap: normal;
 }
 
 .related {
