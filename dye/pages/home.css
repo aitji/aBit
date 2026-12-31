@@ -68,12 +68,11 @@
     margin-right: 8px;
 }
 
-.meet .icon {
-    transform: rotate(180deg);
+.meet .arrow {
     transition: translate var(--transition)
 }
 
-.meet:hover .icon {
+.meet:hover .arrow {
     translate: 3px
 }
 
@@ -179,11 +178,6 @@ dialog img {
     text-decoration: underline
 }
 
-.enlarge .icon,
-.pick h3 .icon {
-    transform: rotate(135deg)
-}
-
 .caption label {
     display: flex;
     align-items: center;
@@ -233,12 +227,11 @@ dialog img {
     gap: 8px
 }
 
-.section-head a .icon {
-    transform: rotate(180deg);
+.section-head a .arrow {
     transition: translate var(--transition)
 }
 
-.section-head a:hover .icon {
+.section-head a:hover .arrow {
     translate: 4px
 }
 
@@ -278,13 +271,13 @@ dialog img {
     letter-spacing: -.02em
 }
 
-.pick h3 .icon {
+.pick h3 .arrow {
     color: var(--text-faint);
     width: 19px;
     height: 19px
 }
 
-.pick:hover .icon {
+.pick:hover .arrow {
     color: var(--accent-hi)
 }
 
@@ -517,12 +510,12 @@ a.friend:is(:hover, :focus-visible) {
     color: var(--accent-hi)
 }
 
-.places .icon:last-child {
+.places .arrow {
     margin-left: auto;
-    transform: rotate(135deg)
 }
 
 .places a:hover strong,
+.places a:hover .arrow,
 .places a:hover .icon {
     color: var(--accent-hi)
 }

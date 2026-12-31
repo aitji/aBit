@@ -22,10 +22,6 @@
     font-weight: 600
 }
 
-.project-heading .icon {
-    transform: rotate(-90deg)
-}
-
 #all,
 .demos section {
     scroll-margin-top: calc(var(--header-h) + 1.5rem)
@@ -160,9 +156,8 @@
     color: var(--accent-hi)
 }
 
-.demos h2 .icon {
+.demos h2 .arrow {
     color: var(--accent-hi);
-    transform: rotate(135deg)
 }
 
 .demos p {

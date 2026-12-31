@@ -16,10 +16,9 @@
     letter-spacing: -.015em;
 }
 
-.post-card h2 .icon,
-.related .icon {
+.post-card h2 .arrow,
+.related .arrow {
     color: var(--text-faint);
-    transform: rotate(135deg);
 }
 
 .post-card p {
@@ -39,7 +38,8 @@
 }
 
 .post-card:is(:hover, :focus-visible) h2,
-.post-card:is(:hover, :focus-visible) h2 .icon {
+.post-card:is(:hover, :focus-visible) h2 .arrow,
+.related a:is(:hover, :focus-visible) .arrow {
     color: var(--accent-hi)
 }
 

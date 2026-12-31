@@ -55,6 +55,12 @@ body::before {
     backdrop-filter: none
 }
 
+.arrow {
+    flex: none;
+    display: inline-block;
+    vertical-align: middle;
+}
+
 .handle {
     --mask: url('../../img/icons/email.svg') center / 116% no-repeat,
         radial-gradient(closest-side, black 98%, transparent) center / var(--reveal, 0%) var(--reveal, 0%) no-repeat;
