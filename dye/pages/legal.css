@@ -1,5 +1,4 @@
 .legal-page {
-    min-height: 100vh;
     padding-top: clamp(2.25rem, 6vw, 3.5rem);
     padding-bottom: 4rem;
 }
@@ -11,11 +10,12 @@
     margin-bottom: 0.9rem;
     color: var(--text-faint);
     font-family: var(--font-mono);
-    font-size: var(--fs-xs);
+    font-size: .85rem;
 }
 
 .legal-intro {
-    max-width: 64ch;
+    max-width: 70ch;
+    font-size: 1.06rem;
     color: var(--text-muted);
     line-height: 1.8;
     margin-bottom: 2.25rem;
@@ -23,7 +23,9 @@
 
 .legal-content {
     display: grid;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    overflow-wrap: anywhere;
 }
 
 .legal-section {
@@ -31,16 +33,16 @@
 }
 
 .legal-section h2 {
-    margin-bottom: 0.65rem;
-    font-size: 1.15rem;
+    margin-bottom: .85rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
     letter-spacing: -0.015em;
 }
 
 .legal-section p,
 .legal-section li {
     color: var(--text-muted);
-    font-size: 0.9rem;
-    line-height: 1.8;
+    font-size: 1rem;
+    line-height: 1.75;
 }
 
 .legal-section p+p {
@@ -67,9 +69,9 @@
 
 .legal-provider-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 0.65rem;
-    margin-top: 0.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+    margin-top: 1rem;
 }
 
 .legal-provider {
@@ -82,13 +84,19 @@
 .legal-provider-name {
     color: var(--text);
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: .94rem;
     margin-bottom: 0.25rem;
 }
 
 .legal-provider p {
-    font-size: 0.82rem;
+    font-size: .95rem;
     line-height: 1.65;
+}
+
+@media (max-width: 580px) {
+    .legal-provider-list {
+        grid-template-columns: 1fr;
+    }
 }
 
 .section-menu {
@@ -96,7 +104,16 @@
 }
 
 .legal-page .toc-inner {
-    margin-top: 1rem
+    margin-top: .3rem;
+    max-height: calc(100dvh - var(--header-h) - 3rem);
+    overflow-y: auto;
+    --toc-fs: .92rem;
+}
+
+.legal-page .toc-item > a {
+    text-decoration: none;
+    padding-block: .25rem;
+    outline-offset: -2px;
 }
 
 @media (max-width: 979px) {
@@ -106,7 +123,7 @@
 
     .section-menu {
         display: block;
-        margin: -1rem 0 1.5rem;
+        margin-bottom: 1.5rem;
         border-block: 1px solid var(--border);
     }
 
@@ -125,5 +142,9 @@
     .section-menu .toc-item a {
         padding-block: .65rem;
         font-size: 1rem
+    }
+
+    .legal-intro {
+        margin-bottom: 1.5rem;
     }
 }
