@@ -65,15 +65,19 @@
     align-items: center;
     font-weight: 600;
     min-height: 44px;
-    margin-right: 8px;
+    margin-inline-start: 8px;
 }
 
-.meet .arrow {
+.meet .arrow,
+.section-head a .arrow {
     transition: translate var(--transition)
 }
 
-.meet:hover .arrow {
-    translate: 3px
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .meet:hover .arrow,
+    .section-head a:hover .arrow {
+        translate: 3px
+    }
 }
 
 dialog {
@@ -109,15 +113,15 @@ dialog form {
 }
 
 dialog button {
-    width: 42px;
-    height: 42px;
+    flex: 0 0 44px;
+    height: 44px;
     color: var(--accent-hi);
     font-size: 1.25rem
 }
 
 dialog img {
     margin: auto;
-    max-height: 75dvh
+    max-height: min(75dvh, 100dvh - 8rem);
 }
 
 .photo {
@@ -229,15 +233,9 @@ dialog img {
 .section-head a {
     color: var(--accent-hi);
     font-weight: 600;
-    gap: 8px
-}
-
-.section-head a .arrow {
-    transition: translate var(--transition)
-}
-
-.section-head a:hover .arrow {
-    translate: 4px
+    min-height: 44px;
+    gap: 8px;
+    white-space: nowrap;
 }
 
 .showcase {
@@ -251,7 +249,7 @@ dialog img {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 0 0 var(--radius) var(--radius);
-    transition: transform var(--transition-slow), border-color var(--transition);
+    transition: border-color var(--transition);
 }
 
 .pick:hover {
@@ -318,6 +316,34 @@ dialog img {
     }
 }
 
+@media (min-width: 701px) and (max-width: 880px) {
+    .showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .pick {
+        display: grid;
+        grid-template-columns: 35% 1fr;
+        align-content: center;
+        border-radius: var(--radius);
+    }
+
+    .pick .cover {
+        grid-row: span 2;
+        height: 100%;
+        object-position: left;
+    }
+
+    .pick h3 {
+        margin: 1rem 1.25rem .5rem;
+        font-size: 1.25rem;
+    }
+
+    .pick p {
+        padding: 0 1.25rem 1rem;
+    }
+}
+
 @media (max-width: 700px) {
     .hero {
         flex-direction: column;
@@ -350,7 +376,7 @@ dialog img {
     }
 
     .section-head {
-        margin-bottom: 1rem;
+        margin-bottom: .75rem;
         gap: 8px
     }
 
@@ -459,11 +485,18 @@ a.friend:is(:hover, :focus-visible, :active) .icon {
     justify-content: space-between;
     padding-top: .5rem;
     font: 700 1rem/1.45 var(--font-body);
+    overflow-wrap: anywhere;
 }
 
 .friend .icon {
     width: 14px;
     height: 14px
+}
+
+@media (min-width: 961px) and (max-width: 1100px) {
+    .friend strong {
+        font-size: 1.32vw;
+    }
 }
 
 @media (max-width: 960px) {
@@ -566,7 +599,7 @@ a.friend:is(:hover, :focus-visible, :active) .icon {
     }
 
     .meet {
-        margin-right: 2px;
+        margin-inline-start: 6px;
         font-size: .93rem
     }
 }

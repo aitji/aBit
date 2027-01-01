@@ -98,14 +98,15 @@
 }
 
 .about-page .social-btn {
-    min-height: 40px;
+    min-height: 44px;
     font-size: .86rem;
     gap: .5rem
 }
 
 @media (max-width: 800px) {
     .about-columns {
-        grid-template-columns: 1fr
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
     }
 
     .about-page {
@@ -115,14 +116,28 @@
 
 @media (max-width: 550px) {
     .profile {
-        display: block;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.25rem 1rem;
         margin-bottom: 2rem;
         padding-bottom: 2rem
     }
 
+    .profile > div {
+        display: contents;
+    }
+
+    .profile .page-title {
+        margin: 0;
+        font-size: clamp(1.85rem, 8.5vw, 2.9rem);
+    }
+
+    .profile p {
+        grid-column: 1 / -1;
+    }
+
     .portrait .handle {
-        width: 100px;
-        margin-bottom: 20px
+        width: clamp(60px, 18vw, 88px);
     }
 }
 
@@ -147,21 +162,26 @@
     background: var(--surface-2);
     border: 1px solid var(--border);
     box-shadow: 0 5px var(--border);
-    transition: transform var(--transition), box-shadow var(--transition);
+    transition: background-color var(--transition), border-color var(--transition);
 }
 
 .keys button:hover {
-    transform: translateY(2px);
-    box-shadow: 0 3px var(--border)
+    border-color: var(--accent-line);
+    background: var(--border-soft);
 }
 
-.keys button:active,
-.keys button[aria-pressed=true] {
+.keys button:is(:active, [aria-pressed=true]) {
+    --key: var(--bg);
     color: var(--bg);
     background: var(--accent-hi);
     border-color: var(--accent-hi);
-    transform: translateY(5px);
     box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .keys button:is(:active, [aria-pressed=true]) {
+        transform: translateY(5px);
+    }
 }
 
 .key-icon {
@@ -174,10 +194,6 @@
     color: var(--key);
     font: 700 1.45rem/29px var(--font-mono);
     letter-spacing: -.08em;
-}
-
-.keys [aria-pressed=true] .key-symbol {
-    color: var(--bg)
 }
 
 [aria-controls=key-css] {
@@ -194,10 +210,6 @@
 
 [aria-controls=key-powershell] {
     --key: #79baff
-}
-
-.keys [aria-pressed=true] .key-icon {
-    background: var(--bg)
 }
 
 [aria-controls=key-javascript] {
@@ -230,7 +242,11 @@
 
 .key-notes {
     padding-top: 1.25rem;
-    min-height: 9rem
+    min-height: 8rem;
+}
+
+.key-notes p {
+    margin-bottom: 0;
 }
 
 .key-notes strong {
@@ -263,35 +279,9 @@
     }
 }
 
-@media (max-width: 800px) {
-
-    .about-columns,
-    .about-columns aside {
-        display: contents
-    }
-
-    .about-page {
-        display: flex;
-        flex-direction: column
-    }
-
-    .toolbox {
-        order: 1;
-        margin-bottom: 2rem
-    }
-
-    .bio {
-        order: 2
-    }
-
-    .elsewhere {
-        order: 3
-    }
-}
-
 @media (max-width: 375px) {
     .keys button {
-        font-size: .68rem
+        font-size: .75rem
     }
 
     .key-icon {
