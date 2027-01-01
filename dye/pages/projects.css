@@ -52,7 +52,16 @@
 
 .projects-page .filter-chip {
     font-size: .86rem;
-    min-height: 38px
+    min-height: 40px;
+}
+
+.projects-page .filter-chip span {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-faint);
+}
+
+.projects-page .filter-chip.active span {
+    color: inherit;
 }
 
 .projects-page [hidden] {
@@ -62,7 +71,7 @@
 .post-count {
     color: var(--text-faint);
     font: .9rem var(--font-mono);
-    margin: 1.75rem 0 .5rem;
+    margin: 1.5rem 0 0;
 }
 
 .demos {
@@ -91,7 +100,7 @@
 
 .motion {
     margin-left: auto;
-    min-height: 42px;
+    min-height: 44px;
     padding-inline: .65rem;
     display: flex;
     align-items: center;
@@ -127,8 +136,7 @@
         font-size: 0;
         gap: 0;
         padding: 0;
-        width: 40px;
-        min-height: 40px;
+        width: 44px;
         justify-content: center;
         border: 1px solid var(--border);
         border-radius: var(--radius-sm);
@@ -222,15 +230,20 @@
     padding: 5px;
     min-height: 44px;
     background: var(--surface-2);
-    transition: transform var(--transition);
 }
 
 .emote-keys button:hover {
-    transform: translateY(-3px)
+    background-color: var(--border);
 }
 
-.emote-keys button:active {
-    transform: translateY(0)
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .emote-keys img {
+        transition: transform var(--transition);
+    }
+
+    .emote-keys button:hover:not(:active) img {
+        transform: translateY(-3px);
+    }
 }
 
 .emote-keys .wipe {
@@ -279,7 +292,12 @@
     }
 
     .emote-pad {
-        height: 258px
+        min-height: 0;
+        height: auto;
+    }
+
+    .emote-line {
+        min-height: 88px;
     }
 
     #all .project-heading {
@@ -290,6 +308,36 @@
 
     #repo-search {
         width: 100%
+    }
+}
+
+@media (max-width: 1000px) {
+    .projects-page .filter-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .5rem;
+    }
+
+    .projects-page .filter-chip {
+        justify-content: space-between;
+        min-height: 44px;
+        padding-inline: .65rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 635px) {
+    .projects-page .filter-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .demos {
+        margin-bottom: 2.25rem;
+        padding-bottom: 2.25rem;
+    }
+
+    .projects-page .filter-chip {
+        font-size: clamp(.8rem, 3.65vw, .92rem);
     }
 }
 

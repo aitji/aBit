@@ -14,6 +14,7 @@
     align-items: center;
     font-size: 1.24rem;
     letter-spacing: -.015em;
+    overflow-wrap: anywhere;
 }
 
 .post-card h2 .arrow,
@@ -78,7 +79,8 @@
 
 .project-copy {
     flex: 1;
-    min-width: 0
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .pending-filters {

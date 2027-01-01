@@ -1,5 +1,5 @@
 .post-page {
-    padding-block: 2.5rem 5rem
+    padding-block: 1.5rem 4rem
 }
 
 .back-link {
@@ -8,7 +8,8 @@
     gap: .5rem;
     font: .95rem var(--font-mono);
     color: var(--text-muted);
-    margin-bottom: 3rem;
+    min-height: 44px;
+    margin-bottom: 1.75rem;
 }
 
 .back-link:hover {
@@ -28,20 +29,20 @@
 }
 
 .post-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem 1rem;
     font: 730 clamp(2.2rem, 4vw, 3.8rem)/1.08 var(--font-head);
     text-wrap: balance;
     margin-bottom: 1rem;
 }
 
 .post-title {
-    display: inline;
+    min-width: 0;
     font: inherit;
     letter-spacing: -.04em;
     text-wrap: inherit;
-}
-
-.post-title:has(+ .release-link) {
-    margin-inline-end: .9rem;
 }
 
 .project-detail .post-card-top {
@@ -132,6 +133,10 @@
     gap: .65rem;
     flex-wrap: wrap;
     margin-top: 1.6rem
+}
+
+.cta-row:first-child {
+    margin-top: .5rem;
 }
 
 .cta-row .btn {
@@ -425,14 +430,15 @@
 }
 
 .related>div {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 1.25rem
 }
 
 .related a {
     display: flex;
-    flex: 1 1 285px;
+    min-height: 48px;
     align-items: center;
     gap: 1rem;
     color: var(--text);
@@ -448,26 +454,33 @@
 }
 
 .related .cover {
-    width: 34%;
+    flex: none;
+    width: min(33%, 9rem);
+    aspect-ratio: 2.12;
+    object-fit: cover;
+    object-position: left;
     height: auto;
     border-radius: var(--radius-sm)
 }
 
+@media (max-width: 1040px) {
+    .related>div:has(> :nth-child(3)) {
+        grid-auto-flow: row;
+    }
+}
+
 @media (max-width: 800px) {
     .post-page {
-        max-width: 640px
+        max-width: 640px;
+        padding-block: 1rem 3rem;
     }
 
     .illustrated {
         display: block
     }
 
-    .post-heading {
-        text-wrap: pretty;
-    }
-
     .back-link {
-        margin-bottom: 2rem
+        margin-bottom: 1.25rem
     }
 
     .project-detail .cover {
@@ -475,6 +488,15 @@
     }
 
     .related {
-        margin-top: 3rem
+        margin-top: 3rem;
+        padding-top: 2rem;
+    }
+
+    .related>div {
+        grid-auto-flow: row;
+    }
+
+    .related h2 {
+        margin-bottom: 1.25rem;
     }
 }
