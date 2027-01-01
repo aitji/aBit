@@ -43,8 +43,10 @@
     background: var(--surface-2);
 }
 
-.show-more-btn:active {
-    transform: scale(0.98);
+@media (prefers-reduced-motion: no-preference) {
+    .show-more-btn:active {
+        transform: scale(0.98);
+    }
 }
 
 .project-card {
@@ -187,11 +189,5 @@
 @media (max-width: 580px) {
     .projects-grid {
         grid-template-columns: 1fr;
-    }
-
-    .project-card,
-    .post-card,
-    .filter-chip {
-        border-radius: 0px !important;
     }
 }

@@ -84,7 +84,7 @@
     bottom: 0;
     height: 2px;
     background: var(--accent-hi);
-    border-radius: 2px 2px 0 0;
+    border-radius: var(--radius-xs) var(--radius-xs) 0 0;
     transition: left var(--transition-slow), width var(--transition-slow);
     box-shadow: 0 0 8px var(--accent-line);
 }
@@ -162,10 +162,6 @@
         background: var(--bg-glass-solid);
         -webkit-backdrop-filter: blur(0px) saturate(140%);
         backdrop-filter: blur(0px) saturate(140%);
-    }
-
-    .discord-pill {
-        border-radius: 0px;
     }
 
     a.brand {

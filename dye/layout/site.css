@@ -18,8 +18,14 @@
     font-display: swap;
 }
 
+body:has(> #view) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
 #view {
-    min-height: calc(100dvh - var(--header-h))
+    flex: 1;
 }
 
 .wide,
@@ -70,7 +76,7 @@ body::before {
     width: 38px;
     aspect-ratio: 1;
     overflow: hidden;
-    border-radius: 18%;
+    border-radius: var(--radius-sm);
     background: var(--accent-hi);
     -webkit-mask: var(--mask);
     mask: var(--mask);
@@ -105,7 +111,12 @@ body::before {
 }
 
 .tab-btn {
-    font-size: .95rem
+    font-size: .95rem;
+    min-height: 44px;
+}
+
+.tab-btn:focus-visible {
+    outline-offset: -3px;
 }
 
 .local-time {
@@ -173,6 +184,7 @@ body::before {
 @media (max-width: 700px) {
     .nav-bar {
         min-height: 62px;
+        padding-block: 9px;
         gap: 6px;
         flex-wrap: nowrap
     }
@@ -228,7 +240,7 @@ body::before {
     width: .87em;
     height: .87em;
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: var(--radius-pill);
     border: .04em solid var(--text);
     transform: rotate(9deg);
 }
@@ -254,11 +266,4 @@ body::before {
     justify-content: center;
     gap: .6rem;
     margin-top: 1rem
-}
-
-@media (max-width: 580px) {
-    :root {
-        --radius: 0;
-        --radius-sm: 0;
-    }
 }

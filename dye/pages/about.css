@@ -130,7 +130,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px 9px;
-    border-radius: 15px;
+    border-radius: var(--radius-lg);
     background: var(--surface);
     border: 1px solid var(--border);
     padding: 12px 12px 17px;
@@ -142,7 +142,7 @@
     align-content: center;
     gap: .55rem;
     min-height: 84px;
-    border-radius: 9px;
+    border-radius: var(--radius);
     font: 500 .83rem var(--font-body);
     background: var(--surface-2);
     border: 1px solid var(--border);

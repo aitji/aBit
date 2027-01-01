@@ -91,14 +91,6 @@
     line-height: 1.65;
 }
 
-@media (max-width: 580px) {
-
-    .legal-callout,
-    .legal-provider {
-        border-radius: 0;
-    }
-}
-
 .section-menu {
     display: none
 }

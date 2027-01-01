@@ -131,7 +131,7 @@
         min-height: 40px;
         justify-content: center;
         border: 1px solid var(--border);
-        border-radius: 50%;
+        border-radius: var(--radius-sm);
     }
 
     .project-heading a {
@@ -184,7 +184,7 @@
 }
 
 .emote-line>img {
-    border-radius: 50%
+    border-radius: var(--radius-pill)
 }
 
 .emote-line>div {

@@ -127,7 +127,7 @@ dialog img {
     background: var(--text);
     color: var(--bg);
     padding: 12px 12px 0;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     transform: rotate(5deg);
     box-shadow: var(--shadow-sm);
 }
@@ -417,7 +417,7 @@ dialog img {
     background: var(--text);
     color: var(--bg);
     padding: 8px 8px 12px;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     box-shadow: var(--shadow-sm);
     font: .8rem/1.4 var(--font-mono);
 }
