@@ -229,12 +229,44 @@
     margin-top: 0;
 }
 
-#file-readme img {
+#file-readme img,
+#file-readme canvas {
     display: inline-block;
     vertical-align: middle;
     height: auto;
+    max-width: 100%;
     max-height: 32rem;
     object-fit: contain;
+}
+
+#file-readme img[hidden] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #file-readme .readme-banner {
+        display: grid;
+        align-content: center;
+        gap: .25rem;
+        padding: 1.5rem 1rem;
+        background: var(--surface);
+        color: var(--text-muted);
+        font-size: .95rem;
+    }
+
+    #file-readme .readme-banner img {
+        display: none;
+    }
+
+    #file-readme .readme-banner::before {
+        content: attr(data-title);
+        color: var(--text);
+        font: 700 clamp(1.35rem, 5vw, 2.25rem)/1.2 var(--font-head);
+    }
+
+    #file-readme .readme-banner::after {
+        content: attr(data-subtitle);
+    }
 }
 
 #file-readme .readme-left {
